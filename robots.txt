@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ggjjll518-cpu.github.io/safew-ai-chinese-search/sitemap.xml
