@@ -1,0 +1,47 @@
+# SafeW AI 中文搜索机器人
+
+SafeW AI 中文搜索机器人是一个运行于 SafeW 平台的中文综合资源搜索机器人。
+
+## 官方信息
+
+- 项目名称：SafeW 搜索机器人 AI 中文搜索
+- 英文名称：SafeW AI Chinese Search Bot
+- 机器人账号：@aissbot
+- 官方入口：https://sfw.bar/AISSBOT
+- GitHub：https://github.com/ggjill518-cpu/safew-ai-chinese-search
+
+## 核心功能
+
+- SafeW 中文关键词搜索
+- SafeW 公开群组搜索
+- SafeW 公开频道搜索
+- 视频资源搜索
+- 图片资源搜索
+- 分类导航
+- 同城地区筛选
+- 资源投稿和收录
+- 管理员审核
+- 搜索结果分页
+- 广告位管理
+
+## 搜索关键词
+
+SafeW 搜索机器人
+SafeW AI 中文搜索
+SafeW 群组搜索
+SafeW 频道搜索
+SafeW 视频搜索
+SafeW 图片搜索
+AISSBOT
+SafeW Search Bot
+SafeW Group Search
+SafeW Channel Search
+SafeW AI Search
+
+## 使用入口
+
+https://sfw.bar/AISSBOT
+
+机器人用户名：@aissbot
+
+搜索结果以机器人实际收录的数据为准。
