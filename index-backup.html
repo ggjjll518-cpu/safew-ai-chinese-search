@@ -1,0 +1,708 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SafeW AI 中文搜索机器人｜群组、频道、视频与图片搜索</title>
+
+  <meta name="description" content="SafeW AI 中文搜索机器人（@aissbot），提供 SafeW 群组、频道、视频和图片关键词搜索，支持分类导航、同城筛选、资源投稿及内容审核。">
+
+  <meta name="keywords" content="SafeW搜索机器人, SafeW AI中文搜索, AISSBOT, 群组搜索, 频道搜索, 视频搜索, 图片搜索, 中文资源搜索">
+
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="SafeW AI 中文搜索项目">
+
+  <link rel="canonical" href="https://ggjil518-cpu.github.io/safew-ai-chinese-search/">
+
+  <meta property="og:title" content="SafeW AI 中文搜索机器人">
+  <meta property="og:description" content="SafeW 中文综合资源搜索介绍，了解群组、频道、视频和图片关键词搜索功能。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ggjil518-cpu.github.io/safew-ai-chinese-search/">
+  <meta name="theme-color" content="#101010">
+
+  <style>
+    :root {
+      --bg: #101010;
+      --panel: #191919;
+      --panel-light: #202020;
+      --gold: #d6b36a;
+      --gold-light: #f0d69b;
+      --text: #f4f1e9;
+      --muted: #aaa69b;
+      --border: rgba(214,179,106,.23);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Microsoft YaHei", "PingFang SC",
+                   Arial, sans-serif;
+      line-height: 1.8;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    /* 顶部导航 */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(16,16,16,.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      color: var(--gold);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: white;
+      font-size: 12px;
+      display: block;
+      letter-spacing: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 27px;
+      align-items: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-button {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 8px 17px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+
+    /* 首页主视觉 */
+
+    .hero {
+      padding: 105px 0 95px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at top, #302719 0%, #171512 35%, #101010 75%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      border: 1px solid var(--border);
+      padding: 6px 18px;
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 2px;
+      border-radius: 30px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      color: var(--gold-light);
+      font-size: clamp(32px, 5vw, 53px);
+      line-height: 1.35;
+      margin-bottom: 22px;
+      letter-spacing: 1px;
+    }
+
+    .hero h2 {
+      font-size: clamp(17px, 2.5vw, 23px);
+      font-weight: 400;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .hero-actions {
+      margin-top: 35px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 5px;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f0d69b, #b38b43);
+      color: #17130b;
+      font-weight: bold;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 25px rgba(214,179,106,.2);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+    }
+
+    /* 内容区域 */
+
+    section {
+      padding: 75px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-heading h2 {
+      color: var(--gold-light);
+      font-size: 29px;
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .intro {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+      color: #c6c0b5;
+      font-size: 15px;
+    }
+
+    /* 功能卡片 */
+
+    .features {
+      background: #141414;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #202020, #171717);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 27px;
+      transition: .25s;
+    }
+
+    .card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .card-number {
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      color: var(--gold-light);
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* 项目介绍 */
+
+    .content-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 35px;
+      margin-bottom: 22px;
+    }
+
+    .content-panel h3 {
+      color: var(--gold-light);
+      font-size: 21px;
+      margin-bottom: 15px;
+    }
+
+    .content-panel p {
+      color: #bbb6ab;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      padding: 7px 15px;
+      color: var(--gold-light);
+      background: #29251d;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    /* 使用说明 */
+
+    .steps {
+      max-width: 780px;
+      margin: auto;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-number {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+    }
+
+    .step h3 {
+      color: var(--gold-light);
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* 官方入口 */
+
+    .official {
+      background: linear-gradient(135deg, #292319, #171511);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: center;
+      padding: 55px 25px;
+    }
+
+    .official h2 {
+      color: var(--gold-light);
+      font-size: 29px;
+      margin-bottom: 12px;
+    }
+
+    .official p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    /* 页脚 */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 35px 0;
+      text-align: center;
+      color: #77736b;
+      font-size: 13px;
+    }
+
+    footer a {
+      color: var(--gold);
+    }
+
+    /* 手机适配 */
+
+    @media (max-width: 760px) {
+      .nav {
+        min-height: 65px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 75px 0 65px;
+      }
+
+      section {
+        padding: 55px 0;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .content-panel {
+        padding: 23px;
+      }
+
+      .section-heading h2 {
+        font-size: 25px;
+      }
+
+      .official {
+        padding: 40px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 顶部导航 -->
+  <header>
+    <div class="container nav">
+      <a href="#home" class="logo">
+        SAFEW AI
+        <span>CHINESE SEARCH</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#about">项目介绍</a>
+        <a href="#features">搜索功能</a>
+        <a href="#guide">使用说明</a>
+        <a href="#contact">官方入口</a>
+      </nav>
+
+      <a class="nav-button"
+         href="https://sfw.bar/AISSBOT"
+         target="_blank"
+         rel="noopener noreferrer">
+        官方机器人
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 首页主视觉 -->
+    <section class="hero" id="home">
+      <div class="container">
+
+        <div class="eyebrow">
+          SAFEW AI · CHINESE SEARCH
+        </div>
+
+        <h1>SafeW AI 中文搜索机器人</h1>
+
+        <h2>群组、频道、视频与图片关键词搜索</h2>
+
+        <p>
+          SafeW AI 中文搜索机器人（@aissbot）
+          是面向 SafeW 平台的中文综合资源搜索工具，
+          提供群组、频道、视频和图片资源的关键词搜索介绍，
+          并提供分类导航、同城筛选及相关内容管理功能。
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary"
+             href="https://sfw.bar/AISSBOT"
+             target="_blank"
+             rel="noopener noreferrer">
+            进入机器人官方入口
+          </a>
+
+          <a class="btn btn-secondary" href="#features">
+            了解搜索功能
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 项目介绍 -->
+    <section id="about">
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>项目介绍</h2>
+          <p>了解 SafeW AI 中文搜索机器人的基本信息</p>
+        </div>
+
+        <div class="intro">
+          <p>
+            SafeW AI 中文搜索机器人以中文关键词搜索为主要方向，
+            围绕 SafeW 平台中的群组、频道及多媒体资源，
+            提供相关搜索入口与分类信息。
+            用户可以通过关键词了解不同资源分类，
+            并根据实际需求查看相关搜索结果。
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 搜索功能 -->
+    <section class="features" id="features">
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>搜索功能介绍</h2>
+          <p>围绕不同资源类型提供分类搜索信息</p>
+        </div>
+
+        <div class="grid">
+
+          <article class="card">
+            <div class="card-number">01 / GROUP</div>
+            <h3>群组关键词搜索</h3>
+            <p>
+              通过相关关键词查找 SafeW 平台群组信息，
+              了解不同群组的分类及相关公开内容。
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-number">02 / CHANNEL</div>
+            <h3>频道关键词搜索</h3>
+            <p>
+              根据关键词查找相关频道信息，
+              通过分类导航了解不同频道的内容方向。
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-number">03 / VIDEO</div>
+            <h3>视频资源搜索</h3>
+            <p>
+              提供视频关键词搜索入口，
+              方便用户按照相关词语查找视频资源信息。
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-number">04 / IMAGE</div>
+            <h3>图片资源搜索</h3>
+            <p>
+              支持围绕图片相关关键词进行搜索，
+              便于了解不同图片资源的分类信息。
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-number">05 / CATEGORY</div>
+            <h3>分类导航</h3>
+            <p>
+              通过分类导航整理不同类型的资源信息，
+              帮助用户更清楚地了解资源类别。
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-number">06 / FILTER</div>
+            <h3>同城筛选</h3>
+            <p>
+              提供同城筛选相关功能介绍，
+              方便用户按照地区分类了解相关信息。
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 资源投稿与审核 -->
+    <section>
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>资源管理与内容审核</h2>
+          <p>了解项目提供的相关管理功能</p>
+        </div>
+
+        <div class="content-panel">
+          <h3>资源投稿</h3>
+          <p>
+            项目介绍中包含资源投稿功能，
+            用户可以根据机器人实际提供的操作入口，
+            了解相关资源提交方式。
+          </p>
+        </div>
+
+        <div class="content-panel">
+          <h3>内容审核</h3>
+          <p>
+            项目提供内容审核相关功能说明，
+            用于介绍资源信息管理及内容审核流程。
+            具体审核标准以实际平台规则为准。
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 使用说明 -->
+    <section id="guide" class="features">
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>使用说明</h2>
+          <p>通过官方入口了解机器人的使用方式</p>
+        </div>
+
+        <div class="steps">
+
+          <div class="step">
+            <div class="step-number">1</div>
+            <div>
+              <h3>打开官方入口</h3>
+              <p>通过本网站提供的机器人入口访问相关页面。</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-number">2</div>
+            <div>
+              <h3>了解搜索分类</h3>
+              <p>根据实际提供的功能了解群组、频道、视频和图片搜索分类。</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-number">3</div>
+            <div>
+              <h3>使用关键词查找</h3>
+              <p>根据需要输入相关关键词，查看机器人实际返回的搜索信息。</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-number">4</div>
+            <div>
+              <h3>遵守平台规则</h3>
+              <p>使用相关服务时，请遵守适用法律法规及平台使用规则。</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 官方入口 -->
+    <section id="contact">
+      <div class="container">
+
+        <div class="official">
+          <h2>SafeW AI 官方机器人入口</h2>
+
+          <p>
+            了解 SafeW 中文搜索机器人及相关功能信息，
+            请通过以下入口访问。
+          </p>
+
+          <a class="btn btn-primary"
+             href="https://sfw.bar/AISSBOT"
+             target="_blank"
+             rel="noopener noreferrer">
+            https://sfw.bar/AISSBOT
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 页脚 -->
+  <footer>
+    <div class="container">
+
+      <p>SAFEW AI CHINESE SEARCH</p>
+
+      <p>
+        SafeW AI 中文搜索机器人项目介绍页面
+      </p>
+
+      <p>
+        官方入口：
+        <a href="https://sfw.bar/AISSBOT"
+           target="_blank"
+           rel="noopener noreferrer">
+          @aissbot
+        </a>
+      </p>
+
+      <p style="margin-top:15px;">
+        本网站为项目信息介绍页面，
+        具体功能及服务以实际机器人为准。
+      </p>
+
+      <p style="margin-top:10px;">
+        © 2026 SafeW AI Chinese Search
+      </p>
+
+    </div>
+  </footer>
+
+</body>
+</html>
